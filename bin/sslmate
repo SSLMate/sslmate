@@ -1179,9 +1179,9 @@ sub genkey {
 	my ($key_file, $key_type) = @_;
 	$key_type //= get_config('key_type', 'rsa');
 	if (lc $key_type eq 'rsa') {
-		openssl_genrsa($key_file, get_config('rsa_bits', 2048));
+		openssl_genrsa($key_file, get_config('rsa_bits', 3072));
 	} elsif (lc $key_type eq 'ecdsa') {
-		openssl_ecparam_genkey($key_file, get_config('ecdsa_curve', 'prime256v1'));
+		openssl_ecparam_genkey($key_file, get_config('ecdsa_curve', 'secp384r1'));
 	} else {
 		print STDERR "Error: invalid key type: $key_type (valid options are 'rsa' and 'ecdsa')\n";
 		return 0;
