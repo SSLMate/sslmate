@@ -1,3 +1,11 @@
+v1.10.1 (2026-12-07)
+ * Change the default value of the ecdsa_curve option to secp384r1
+   (aka P-384) (previously prime256v1, aka P-256). P-256 is now
+   believed to be insecure and should not be used for new certificates.
+   Support for P-256 may be removed in the future.
+ * Change the default value of the rsa_bits option (the RSA modulus size)
+   to 3072 (previously 2048). Confidence in 2048-bit RSA has been reduced.
+
 v1.10.0 (2026-02-01)
  * Update for shorter certificate lifetimes. See
    https://sslmate.com/help/shorter_certificate_lifetimes for details.
